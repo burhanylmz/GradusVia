@@ -17,7 +17,7 @@ app.use(express.json());
 const dbConfig = {
     host: 'localhost',
     user: 'root', 
-    password: '', 
+    password: 'Ardacanim95*', 
     database: 'gradusvia_db', 
     port: 3306, 
 };

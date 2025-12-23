@@ -27,7 +27,8 @@ import {
 import ManageUsersPage from '../admin/ManageUsersPage.jsx'; 
 import DataEntryPage from '../admin/DataEntryPage.jsx'; 
 import CoachPage from './CoachPage.jsx'; 
-import RoadmapPage from './RoadmapPage.jsx'; // 📍 Yeni Eklenen Yol Haritası Sayfası
+import RoadmapPage from './RoadmapPage.jsx'; 
+import TasksPage from './TasksPage.jsx'; // 🆕 YENİ EKLENDİ
 
 export default function DashboardPage({ navigateTo, currentPage, userData }) {
     // State ve yetkilendirme bilgileri prop'tan çekildi
@@ -44,7 +45,7 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
           items: [
             { name: 'Ana Panel', icon: LayoutDashboard, page: 'dashboard' },
             { name: 'Kişisel Asistan', icon: Brain, page: 'coach' }, 
-            { name: 'Haritalarım', icon: Map, page: 'roadmaps' }, // 📍 Burası RoadmapPage'i açar
+            { name: 'Haritalarım', icon: Map, page: 'roadmaps' }, 
             { name: 'Görevlerim', icon: CheckSquare, page: 'tasks' },
           ]
         },
@@ -98,7 +99,12 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
             // Ana İşlevler
             case 'dashboard': return <AnaPanelContent userName={userName} />;
             case 'coach': return <CoachPage navigateTo={navigateTo} />; 
-            case 'roadmaps': return <RoadmapPage />; // 📍 ARTIK GERÇEK BİLEŞEN RENDER EDİLİYOR
+            
+            // 📍 GÜNCELLENDİ: RoadmapPage'e navigateTo yeteneği verildi
+            case 'roadmaps': return <RoadmapPage navigateTo={navigateTo} />; 
+            
+            // 📍 GÜNCELLENDİ: TasksPage artık gerçek bileşeni render ediyor
+            case 'tasks': return <TasksPage />;
 
             // Admin Sayfaları
             case 'manageUsers': return <ManageUsersPage />; 
@@ -109,7 +115,6 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
             // Diğer Sayfalar (Placeholder)
             case 'profile': return <PlaceholderContent title="Profilim (Kişisel Bilgiler)" />;
             case 'settings': return <PlaceholderContent title="Ayarlar" />;
-            case 'tasks': return <PlaceholderContent title="Görevlerim" />;
             case 'billing': return <PlaceholderContent title="Üyelik Planım" />;
             case 'messages': return <PlaceholderContent title="Mesajlarım" />;
             case 'notifications': return <PlaceholderContent title="Bildirimler" />;
@@ -123,9 +128,18 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
     };
 
     return (
-        // Ana container
         <div className="flex w-full"> 
           
+          {/* CUSTOM SCROLLBAR STİLİ */}
+          <style>{`
+            .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+            .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+            .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #7c3aed; } 
+          `}</style>
+
           {/* Sol Sidebar Menüsü (Fixed Layout) */}
           <aside 
             className="w-64 bg-white dark:bg-slate-800 shadow-md hidden md:flex flex-col flex-shrink-0 fixed bottom-0 z-30 border-r border-gray-200 dark:border-slate-700" 
@@ -253,7 +267,7 @@ const AnaPanelContent = ({ userName }) => (
     </div>
 );
 
-// İstatistik Kartı Bileşeni (Tekrarı önlemek için ayrıldı)
+// İstatistik Kartı Bileşeni
 const StatCard = ({ title, value, desc, icon: Icon, color }) => (
     <div className="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-slate-700">
         <div className="flex items-center justify-between mb-4">
