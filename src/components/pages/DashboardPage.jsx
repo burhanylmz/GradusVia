@@ -20,7 +20,8 @@ import {
   UserCheck, 
   Database, 
   Files, 
-  PlusCircle 
+  PlusCircle,
+  Beaker
 } from 'lucide-react';
 
 // 🎯 SAYFA İMPORTLARI 🎯
@@ -29,6 +30,7 @@ import DataEntryPage from '../admin/DataEntryPage.jsx';
 import CoachPage from './CoachPage.jsx'; 
 import RoadmapPage from './RoadmapPage.jsx'; 
 import TasksPage from './TasksPage.jsx'; // 🆕 YENİ EKLENDİ
+import SimulationEngine from '../admin/validation/SimulationEngine.jsx';
 
 export default function DashboardPage({ navigateTo, currentPage, userData }) {
     // State ve yetkilendirme bilgileri prop'tan çekildi
@@ -70,15 +72,17 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
     ];
 
     // ADMIN paneli menüsü
-    const adminMenu = {
-        title: 'ADMIN PANELİ',
-        items: [
-            { name: 'Kaynak Verisi Girişi', icon: PlusCircle, page: 'dataEntry' },
-            { name: 'Kullanıcı Yönetimi', icon: UserCheck, page: 'manageUsers' },
-            { name: 'İçerik Yönetimi', icon: Files, page: 'manageContent' },
-            { name: 'Sistem Kayıtları', icon: Database, page: 'adminPanel' },
-        ]
-    };
+
+const adminMenu = {
+    title: 'ADMIN PANELİ',
+    items: [
+        { name: 'Metod Doğrulama', icon: Beaker, page: 'validation' }, // 🆕 YENİ EKLENDİ
+        { name: 'Kaynak Verisi Girişi', icon: PlusCircle, page: 'dataEntry' },
+        { name: 'Kullanıcı Yönetimi', icon: UserCheck, page: 'manageUsers' },
+        { name: 'İçerik Yönetimi', icon: Files, page: 'manageContent' },
+        { name: 'Sistem Kayıtları', icon: Database, page: 'adminPanel' },
+    ]
+};
 
     // Kullanıcının planına göre menüyü birleştir
     const sidebarMenu = isAdmin 
@@ -88,7 +92,7 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
     // --- İÇERİK RENDER MANTIĞI ---
     const renderActivePage = () => {
         // 1. Yetkisiz Erişim Kontrolü (Güvenlik)
-        const adminPages = ['manageUsers', 'manageContent', 'adminPanel', 'dataEntry'];
+        const adminPages = ['manageUsers', 'manageContent', 'adminPanel', 'dataEntry', 'validation'];
         
         if (adminPages.includes(currentPage) && !isAdmin) {
             return <PlaceholderContent title="Yetkisiz Erişim" isError={true} />;
@@ -109,6 +113,7 @@ export default function DashboardPage({ navigateTo, currentPage, userData }) {
             // Admin Sayfaları
             case 'manageUsers': return <ManageUsersPage />; 
             case 'dataEntry': return <DataEntryPage />;
+            case 'validation': return <SimulationEngine />;
             case 'manageContent': return <PlaceholderContent title="İçerik Yönetimi (Admin)" />;
             case 'adminPanel': return <PlaceholderContent title="Sistem Kayıtları (Admin)" />;
 

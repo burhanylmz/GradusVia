@@ -36,7 +36,8 @@ const dashboardPages = [
     'adminPanel', 
     'manageUsers', 
     'manageContent',
-    'dataEntry' 
+    'dataEntry' ,
+    'validation' // 🆕 Yeni Admin Sayfası
 ];
 
 // --- Yardımcı Fonksiyon: Başlangıç Sayfası Belirleme ---

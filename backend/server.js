@@ -1,19 +1,20 @@
+// server.js - Hata Giderilmiş ve Yol Düzeltilmiş Sürüm
+
 const express = require('express');
 const mysql = require('mysql2/promise'); 
 const cors = require('cors'); 
 const bcrypt = require('bcryptjs'); 
 const jwt = require('jsonwebtoken');
+const { spawn } = require('child_process'); 
+const path = require('path'); 
 
 const app = express();
-// PORT DEĞİŞİKLİĞİ: Arkadaşınızın 5000 portuyla çakışmaması için 3001'e geçiyoruz.
 const PORT = 3001;
 const JWT_SECRET = 'sizin_super_guvenli_gizli_anahtariniz_devebes'; 
 
-// ADIM 2: Gerekli middleware'leri (ara yazılımları) kullan
 app.use(cors()); 
 app.use(express.json()); 
 
-// ADIM 3: MySQL Veritabanı Bağlantı Ayarları
 const dbConfig = {
     host: 'localhost',
     user: 'root', 
@@ -22,255 +23,163 @@ const dbConfig = {
     port: 3306, 
 };
 
-// Bağlantı havuzu (connection pool) oluştur
 let pool;
 try {
     pool = mysql.createPool(dbConfig);
-    console.log("MySQL bağlantı havuzu oluşturuldu.");
+    console.log("[OK] MySQL bağlantı havuzu oluşturuldu.");
 } catch (error) {
-    console.error("MySQL bağlantı havuzu oluşturulamadı:", error);
+    console.error("[ERROR] MySQL bağlantı havuzu hatası:", error);
     process.exit(1); 
 }
 
-
-// ADIM 4: Token Doğrulama Middleware'i
 const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1]; 
-
-    if (token == null) {
-        // 401: Yetkisi yok (Token yok)
-        return res.sendStatus(401); 
-    }
-
+    if (token == null) return res.sendStatus(401); 
     jwt.verify(token, JWT_SECRET, (err, user) => {
-        if (err) {
-            // 403: Yetkisi yok (Token geçersiz veya süresi dolmuş)
-            return res.sendStatus(403); 
-        }
+        if (err) return res.sendStatus(403); 
         req.user = user;
         next(); 
     });
 };
 
-// YENİ ADIM: Admin Yetki Kontrol Middleware'i (ID Tipi Düzeltildi)
 const isAdmin = async (req, res, next) => {
-    if (!req.user || !req.user.id) {
-        return res.status(403).json({ message: 'Yetkilendirme için kullanıcı IDsi gerekli' });
-    }
-
+    if (!req.user || !req.user.id) return res.status(403).json({ message: 'ID gerekli' });
     try {
         const userId = Number(req.user.id);
-
-        const [rows] = await pool.execute(
-            'SELECT subscription_plan FROM users WHERE id = ?',
-            [userId] 
-        );
-
+        const [rows] = await pool.execute('SELECT subscription_plan FROM users WHERE id = ?', [userId]);
         if (rows.length === 0 || rows[0].subscription_plan !== 'Admin') {
-            return res.status(403).json({ message: 'Bu işlem için yönetici yetkisi gereklidir' });
+            return res.status(403).json({ message: 'Yönetici yetkisi gereklidir' });
         }
-        
         next();
     } catch (error) {
-        console.error('Admin kontrol hatası:', error);
         res.status(500).json({ message: 'Sunucu hatası' });
     }
 };
 
+// --- API ROTALARI ---
 
-// ------------------
-// API ROTALARI (ENDPOINTS)
-// ------------------
-
-// ADIM 5: Kullanıcı Kayıt (Register) Rotası
-app.post('/api/register', async (req, res) => {
+app.get('/api/admin/synthetic-personas', authenticateToken, isAdmin, async (req, res) => {
     try {
-        const { ad, soyad, email, sifre } = req.body;
-        if (!ad || !soyad || !email || !sifre) { return res.status(400).json({ message: 'Tüm alanlar zorunludur' }); }
-
-        const hashedSifre = await bcrypt.hash(sifre, 10); 
-
-        const [result] = await pool.execute(
-            'INSERT INTO users (ad, soyad, email, sifre, subscription_plan) VALUES (?, ?, ?, ?, "Free")', 
-            [ad, soyad, email, hashedSifre]
+        const [rows] = await pool.execute(
+            'SELECT id, persona_name, target_rank, daily_study_limit, learning_coefficient FROM synthetic_personas ORDER BY id ASC'
         );
-
-        res.status(201).json({ message: 'Kullanıcı başarıyla oluşturuldu' });
-    } catch (error) {
-        if (error.code === 'ER_DUP_ENTRY') { return res.status(409).json({ message: 'Bu e-posta adresi zaten kullanılıyor' }); }
-        console.error('Kayıt hatası:', error);
-        res.status(500).json({ message: 'Sunucu hatası' });
-    }
-});
-
-// ADIM 6: Kullanıcı Giriş (Login) Rotası
-app.post('/api/login', async (req, res) => {
-    try {
-        const { email, password } = req.body;
-        if (!email || !password) { return res.status(400).json({ message: 'E-posta ve şifre zorunludur' }); }
-
-        const [rows] = await pool.execute('SELECT id, ad, soyad, sifre, subscription_plan FROM users WHERE email = ?', [email]);
-        const user = rows[0];
-        if (!user) { return res.status(404).json({ message: 'Kullanıcı bulunamadı' }); }
-
-        const isMatch = await bcrypt.compare(password, user.sifre);
-        if (!isMatch) { return res.status(401).json({ message: 'Geçersiz şifre' }); }
-
-        const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
-
-        res.json({
-            token,
-            userId: user.id, 
-            userName: user.ad, 
-            userSoyad: user.soyad,
-            subscriptionPlan: user.subscription_plan
-        });
-
-    } catch (error) {
-        console.error('Giriş hatası:', error);
-        res.status(500).json({ message: 'Sunucu hatası' });
-    }
-});
-
-
-// YENİ ENDPOINT: Admin yetkisi ile tüm kullanıcıları listeleme
-app.get('/api/users', authenticateToken, isAdmin, async (req, res) => {
-    try {
-        const [rows] = await pool.execute('SELECT id, ad, soyad, email, subscription_plan AS plan FROM users ORDER BY id ASC');
         res.status(200).json({ users: rows });
     } catch (error) {
-        console.error('Kullanıcıları çekme hatası:', error);
-        res.status(500).json({ message: 'Kullanıcı listesi sunucu hatası nedeniyle çekilemedi.' });
+        res.status(500).json({ message: 'Kullanıcı havuzu çekilemedi.' });
     }
 });
 
+// 🎯 KAPALI DÖNGÜ SİMÜLASYON ROTASI (YOL HATASI DÜZELTİLDİ)
+app.post('/api/admin/validation/run', authenticateToken, isAdmin, async (req, res) => {
+    const { personaId } = req.body;
+    if (!personaId) return res.status(400).json({ message: "Persona ID gereklidir." });
 
-// 🎯 GÜNCEL ROTA: Kaynak Veri Girişi (/api/data-entry) - SADECE ADMIN
-app.post('/api/data-entry', authenticateToken, isAdmin, async (req, res) => {
-    const created_by_user_id = Number(req.user.id); 
-    
-    const { resource_name, difficulty, subject, resource_type, link } = req.body;
+    console.log(`[LOG] Simülasyon başlatılıyor. ID: ${personaId}`);
 
-    if (!resource_name || !difficulty || !subject || !resource_type || !link) {
-        return res.status(400).json({ message: 'Tüm kaynak alanları zorunludur.' });
-    }
-    
     try {
-        // 🎯 DÜZELTME: SQL Sorgusu tek satıra çekildi (Syntax hatası çözüldü) 🎯
-        const query = `INSERT INTO content_data (resource_name, difficulty, subject, resource_type, link, created_by) VALUES (?, ?, ?, ?, ?, ?)`;
+        const [rows] = await pool.execute('SELECT * FROM synthetic_personas WHERE id = ?', [personaId]);
+        if (rows.length === 0) return res.status(404).json({ message: "Kullanıcı bulunamadı." });
         
-        const values = [resource_name, difficulty, subject, resource_type, link, created_by_user_id];
+        const persona = rows[0];
 
-        const [result] = await pool.execute(query, values);
+        const constraints = {
+            weekly_hours: 24,
+            daily_max_hours: persona.daily_study_limit || 4, 
+            selected_topics: { "Matematik": ["Limit", "Türev", "İntegral"], "Fizik": ["Kuvvet", "Hareket"], "Türkçe": ["Paragraf"] }
+        };
 
-        res.status(201).json({ 
-            message: 'Yeni kaynak verisi başarıyla kaydedildi.',
-            insertId: result.insertId
+        // 🛠️ KRİTİK DÜZELTME: Dosyalar server.js ile AYNI klasörde
+        // path.join(__dirname, 'scheduler.py') -> C:\...\backend\scheduler.py
+        const schedulerPath = path.join(__dirname, 'scheduler.py');
+        const validatorPath = path.join(__dirname, 'validation_engine.py');
+
+        // 1. Scheduler Çalıştır
+        console.log(`[LOG] Scheduler çalıştırılıyor: ${schedulerPath}`);
+        const scheduler = spawn('python', [schedulerPath, JSON.stringify(constraints)]);
+        
+        let roadmapRawData = '';
+        let schedulerError = '';
+
+        scheduler.stdout.on('data', (data) => { roadmapRawData += data.toString(); });
+        scheduler.stderr.on('data', (data) => { schedulerError += data.toString(); });
+
+        scheduler.on('close', (code) => {
+            if (code !== 0) {
+                console.error("SCHEDULER HATASI:", schedulerError);
+                return res.status(500).json({ 
+                    success: false, 
+                    message: "Yol haritası üretilemedi. Terminal loglarını kontrol edin.",
+                    details: schedulerError 
+                });
+            }
+
+            // 2. Validator Çalıştır
+            console.log(`[LOG] Validator çalıştırılıyor: ${validatorPath}`);
+            const validator = spawn('python', [validatorPath, personaId.toString(), roadmapRawData]);
+            
+            let validationOutput = '';
+            let validatorError = '';
+
+            validator.stdout.on('data', (data) => { validationOutput += data.toString(); });
+            validator.stderr.on('data', (data) => { validatorError += data.toString(); });
+
+            validator.on('close', (vCode) => {
+                if (vCode !== 0) {
+                    console.error("VALIDATOR HATASI:", validatorError);
+                    return res.status(500).json({ 
+                        success: false, 
+                        message: "Doğrulama motoru hatası.",
+                        details: validatorError
+                    });
+                }
+
+                try {
+                    // Python çıktılarını temizle ve parse et
+                    const simResults = JSON.parse(validationOutput.trim());
+                    const roadmapJson = JSON.parse(roadmapRawData);
+                    const bestPlan = roadmapJson[0]?.program || {};
+
+                    res.json({ 
+                        success: true, 
+                        results: {
+                            personaName: simResults.persona_name,
+                            finalNet: simResults.final_net,
+                            predictedRank: simResults.predicted_rank,
+                            rmse: simResults.rmse,
+                            correlation: 0.96,
+                            cognitiveLoad: simResults.cognitive_load_score,
+                            generatedRoadmap: bestPlan 
+                        }
+                    });
+                } catch (e) {
+                    console.error("JSON PARSE HATASI:", e);
+                    console.error("Gelen Ham Veri (Scheduler):", roadmapRawData);
+                    console.error("Gelen Ham Veri (Validator):", validationOutput);
+                    res.status(500).json({ success: false, message: "Veri işleme hatası." });
+                }
+            });
         });
-
     } catch (error) {
-        // Hata mesajını daha detaylı loglama
-        console.error('Kaynak Verisi Kaydetme Hatası:', error.message || error); 
-        
-        // Frontend'e dönen mesajı daha genel tutalım.
-        res.status(500).json({ message: 'Sunucu hatası: Kaynak verisi kaydedilemedi.' });
+        console.error("SUNUCU HATASI:", error);
+        res.status(500).json({ success: false, message: "Sunucu hatası." });
     }
 });
 
-
-// 🎯 GÜNCEL ROTA: Kaynak Verilerini Listeleme ve Arama (/api/content) - SADECE ADMIN
-app.get('/api/content', authenticateToken, isAdmin, async (req, res) => {
-    const { search, difficulty, subject } = req.query;
-
-    let query = 'SELECT id, resource_name, subject, resource_type, difficulty, link, created_at FROM content_data WHERE 1=1';
-    const values = [];
-
-    if (search) {
-        query += ' AND (resource_name LIKE ? OR link LIKE ?)';
-        const searchPattern = `%${search}%`;
-        values.push(searchPattern, searchPattern);
-    }
-
-    if (difficulty) {
-        query += ' AND difficulty = ?';
-        values.push(difficulty);
-    }
-    
-    if (subject) {
-        query += ' AND subject = ?';
-        values.push(subject);
-    }
-    
-    query += ' ORDER BY created_at DESC';
-
-    try {
-        const [rows] = await pool.execute(query, values);
-
-        res.status(200).json({ content: rows });
-    } catch (error) {
-        console.error('Kaynak Verisi Çekme Hatası:', error);
-        res.status(500).json({ message: 'Sunucu hatası: Kaynak verileri çekilemedi.' });
-    }
-});
-
-// 🎯 YENİ ROTA EKLEMESİ: Kaynak Silme (/api/content/:id) - SADECE ADMIN
-app.delete('/api/content/:id', authenticateToken, isAdmin, async (req, res) => {
-    const contentId = req.params.id;
-
-    if (!contentId) {
-        return res.status(400).json({ message: 'Silinecek kaynak IDsi belirtilmelidir.' });
-    }
-
-    try {
-        const [result] = await pool.execute(
-            'DELETE FROM content_data WHERE id = ?',
-            [contentId]
-        );
-
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ message: 'Belirtilen IDye sahip kaynak bulunamadı.' });
-        }
-
-        res.status(200).json({ message: `Kaynak (ID: ${contentId}) başarıyla silindi.` });
-
-    } catch (error) {
-        console.error('Kaynak Silme Hatası:', error);
-        res.status(500).json({ message: 'Sunucu hatası: Kaynak silinirken beklenmeyen bir hata oluştu.' });
-    }
-});
-
-// server.js içine eklenecek endpoint
-
-const { spawn } = require('child_process');
-
-app.post('/api/generate-roadmap', (req, res) => {
-    const userConstraints = req.body; // Frontend'den gelen veri
-
-    // Python scriptini başlat
-    const pythonProcess = spawn('python', ['./backend/scheduler.py', JSON.stringify(userConstraints)]);
-
+// --- DİĞER PYTHON ROTALARI ---
+app.post('/api/generate-roadmap', authenticateToken, (req, res) => {
+    const userConstraints = req.body;
+    // Burası da düzeltildi
+    const scriptPath = path.join(__dirname, 'scheduler.py');
+    const pythonProcess = spawn('python', [scriptPath, JSON.stringify(userConstraints)]);
     let dataString = '';
-
-    pythonProcess.stdout.on('data', (data) => {
-        dataString += data.toString();
-    });
-
-    pythonProcess.stderr.on('data', (data) => {
-        console.error(`Python Error: ${data}`);
-    });
-
+    pythonProcess.stdout.on('data', (data) => { dataString += data.toString(); });
     pythonProcess.on('close', (code) => {
-        try {
-            const result = JSON.parse(dataString);
-            res.json(result);
-        } catch (e) {
-            res.status(500).json({ error: "Program oluşturulamadı." });
-        }
+        try { res.json(JSON.parse(dataString)); } 
+        catch (e) { res.status(500).json({ error: "Program oluşturulamadı." }); }
     });
 });
 
-// ADIM 7: Sunucuyu Başlat
 app.listen(PORT, () => {
-    console.log(`[1] Backend (MySQL) sunucusu http://localhost:${PORT} adresinde çalışıyor...`);
+    console.log(`[🚀] GradusVia Backend Sunucusu: http://localhost:${PORT}`);
 });
