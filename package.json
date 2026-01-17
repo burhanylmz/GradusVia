@@ -9,7 +9,7 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "tailwind-init": "tailwindcss init -p",
-    "start:python": "python backend/kisisel_asistan.py",
+    "start:python": "py backend/kisisel_asistan.py",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev --prefix backend\" \"npm run start:python\""
   },
   "dependencies": {

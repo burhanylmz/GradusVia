@@ -44,11 +44,11 @@ export default function LoginPage({ navigateTo }) {
       // 🎯 MERKEZİ GÜNCELLEME: Auth verilerini kaydetmek için setAuthData'yı çağır
       setAuthData({
         token: data.token,
-        userName: data.userName,
-        userSoyad: data.userSoyad,
-        subscriptionPlan: data.subscriptionPlan,
-        rememberMe: rememberMe, // Hangi storage'a yazılacağını belirler
-        email: email, // Admin kontrolü için email'i gönder
+        userName: data.user.ad,
+        userSoyad: data.user.soyad,
+        subscriptionPlan: data.user.role,
+        rememberMe: rememberMe, 
+        email: email, 
       });
       
       setSuccess('Giriş başarılı! Panele yönlendiriliyorsunuz...');

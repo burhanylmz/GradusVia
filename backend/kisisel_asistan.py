@@ -23,17 +23,17 @@ except ImportError:
     from scheduler import StudyScheduleGA
 
 # --- KULLANICI AYARLARI ---
-GEMINI_API_KEY = ""
+GEMINI_API_KEY = "AIzaSyAnTn91ohFlfn58xCpQgmBYAosV66DUGHc"
 MYSQL_HOST = "localhost"   
 MYSQL_DATABASE = "gradusvia_db" 
 MYSQL_USER = "root" 
-MYSQL_PASSWORD = "" 
+MYSQL_PASSWORD = "abc2003" 
 TARGET_TABLE = 'content_data'
 # ----------------------------------------
 
 app = Flask(__name__)
 # CORS: Frontend portuna izin ver
-CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}}) 
+CORS(app, resources={r"/api/*": {"origins": "*"}}) 
 
 def get_db_connection():
     try:

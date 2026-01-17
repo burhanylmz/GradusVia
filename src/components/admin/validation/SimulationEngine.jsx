@@ -14,6 +14,8 @@ const SimulationEngine = () => {
   const [metrics, setMetrics] = useState({ 
     rmse: "--", correlation: "--", finalNet: "--", rank: "--", cognitiveLoad: "--" 
   });
+  const [batchMetrics, setBatchMetrics] = useState(null); // Toplu Analiz Sonuçları
+  const [showBatchModal, setShowBatchModal] = useState(false);
 
   useEffect(() => {
     const fetchPersonas = async () => {
@@ -62,7 +64,9 @@ const SimulationEngine = () => {
           correlation: "0.96",
           finalNet: res.finalNet ?? "--",
           rank: res.predictedRank ?? "--",
-          cognitiveLoad: res.cognitiveLoad ?? "--"
+          cognitiveLoad: res.cognitiveLoad ?? "--",
+          precision: res.precision ?? "--",
+          ebbinghaus: res.ebbinghaus ?? "--" 
         });
 
         // Yol Haritasını State'e Ata
@@ -77,6 +81,36 @@ const SimulationEngine = () => {
     } catch (error) {
       addLog("HATA: İşlem başarısız oldu.", "error");
       console.error(error);
+    } finally {
+      setIsSimulating(false);
+    }
+  };
+  
+  const startBatchValidation = async () => {
+    setIsSimulating(true);
+    addLog("Toplu analiz başlatıldı (100 Persona)... Lütfen bekleyin.", "info");
+    const token = localStorage.getItem('token');
+    
+    try {
+      const response = await axios.post('http://localhost:3001/api/admin/validation/batch-run', {}, {
+        headers: { Authorization: `Bearer ${token}` },
+        timeout: 300000 // 5 Dakika zaman aşımı (Batch işlemi uzun sürebilir)
+      });
+      
+      if (response.data.success) {
+        setBatchMetrics(response.data.results);
+        setShowBatchModal(true);
+        addLog("Toplu analiz tamamlandı. Rapor hazırlandı.", "success");
+      }
+    } catch (error) {
+      const errorMsg = error.response?.data?.error || error.message || "Bilinmeyen hata";
+      const errorDetails = error.response?.data?.details || "";
+      
+      addLog(`HATA: ${errorMsg}`, "error");
+      if (errorDetails) {
+          addLog(`DETAY: ${errorDetails.substring(0, 100)}...`, "error");
+          console.error("Batch Error Details:", errorDetails);
+      }
     } finally {
       setIsSimulating(false);
     }
@@ -103,18 +137,77 @@ const SimulationEngine = () => {
               "Kişiselleştirilmiş Yol Haritası Üretimi ve Pedagojik Doğrulama (Sweller & Ebbinghaus)"
             </p>
           </div>
-          <button 
-            onClick={startValidation}
-            disabled={isSimulating || personas.length === 0}
-            className={`flex items-center gap-3 px-8 py-4 rounded-2xl font-black transition-all shadow-lg ${
-              isSimulating ? 'bg-slate-700 cursor-not-allowed opacity-50' : 'bg-orange-500 hover:bg-orange-600 hover:scale-105 active:scale-95'
-            }`}
-          >
-            {isSimulating ? <RefreshCw size={20} className="animate-spin" /> : <Play size={20} fill="currentColor" />}
-            ANALİZİ BAŞLAT
-          </button>
+          <div className="flex gap-4"> 
+             {/* TOPLU ANALİZ BUTONU */}
+             <button 
+                onClick={startBatchValidation}
+                disabled={isSimulating}
+                className={`flex items-center gap-3 px-6 py-4 rounded-2xl font-bold transition-all shadow-lg border border-slate-600 ${
+                  isSimulating ? 'bg-slate-800 cursor-not-allowed opacity-50' : 'bg-slate-800 hover:bg-slate-700 hover:scale-105 active:scale-95 text-gray-300 hover:text-white'
+                }`}
+              >
+                {isSimulating ? <RefreshCw size={20} className="animate-spin" /> : <BarChart3 size={20} />}
+                TOPLU ANALİZ
+              </button>
+              
+              <button 
+                onClick={startValidation}
+                disabled={isSimulating || personas.length === 0}
+                className={`flex items-center gap-3 px-8 py-4 rounded-2xl font-black transition-all shadow-lg ${
+                  isSimulating ? 'bg-slate-700 cursor-not-allowed opacity-50' : 'bg-orange-500 hover:bg-orange-600 hover:scale-105 active:scale-95'
+                }`}
+              >
+                {isSimulating ? <RefreshCw size={20} className="animate-spin" /> : <Play size={20} fill="currentColor" />}
+                ANALİZİ BAŞLAT
+              </button>
+          </div>
         </div>
       </div>
+      
+      {/* MODAL: TOPLU SONUÇLAR */}
+      {showBatchModal && batchMetrics && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+           <div className="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-2xl w-full shadow-2xl relative">
+              <button onClick={() => setShowBatchModal(false)} className="absolute top-4 right-4 text-gray-400 hover:text-white">X</button>
+              
+              <h2 className="text-2xl font-black text-white mb-6 flex items-center gap-3">
+                 <ShieldCheck className="text-emerald-400" /> TÜBİTAK Doğrulama Raporu
+              </h2>
+              
+              <div className="grid grid-cols-2 gap-6 mb-8">
+                 <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Analiz Edilen Profil</p>
+                    <p className="text-3xl font-black text-white">{batchMetrics.count}</p>
+                 </div>
+                 <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Precision@k (İsabet)</p>
+                    <p className="text-3xl font-black text-emerald-400">{batchMetrics.precision.toFixed(2)}</p>
+                 </div>
+              </div>
+              
+              <div className="space-y-4">
+                 <div className="flex justify-between items-center p-4 bg-slate-800/50 rounded-xl border border-slate-700/50">
+                    <span className="text-gray-400">RMSE (Hedef Sapma)</span>
+                    <span className="font-mono text-xl text-yellow-400 font-bold">{batchMetrics.rmse.toFixed(2)} <span className="text-xs text-gray-500">(Hedef: 10-25)</span></span>
+                 </div>
+                 <div className="flex justify-between items-center p-4 bg-slate-800/50 rounded-xl border border-slate-700/50">
+                    <span className="text-gray-400">Ebbinghaus Skor</span>
+                    <span className="font-mono text-xl text-blue-400 font-bold">{batchMetrics.ebbinghaus.toFixed(2)} <span className="text-xs text-gray-500">(Hedef: {'>'}0.80)</span></span>
+                 </div>
+                 <div className="flex justify-between items-center p-4 bg-slate-800/50 rounded-xl border border-slate-700/50">
+                    <span className="text-gray-400">Bilişsel Yük</span>
+                    <span className="font-mono text-xl text-purple-400 font-bold">{batchMetrics.load.toFixed(1)} <span className="text-xs text-gray-500">(Hedef: 40-70)</span></span>
+                 </div>
+              </div>
+              
+              <div className="mt-8 flex justify-end">
+                 <button onClick={() => setShowBatchModal(false)} className="px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold transition-colors">
+                    Kapat
+                 </button>
+              </div>
+           </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         
@@ -185,12 +278,13 @@ const SimulationEngine = () => {
           </div>
 
           {/* METRİKLER */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             <MetricCard label="Tahmini Net" value={formatNumber(metrics.finalNet)} icon={Zap} color="text-yellow-400" />
-            <MetricCard label="Tahmini Sıralama" value={metrics.rank !== "--" ? `#${formatNumber(metrics.rank)}` : "--"} icon={BarChart3} color="text-blue-400" />
-            <MetricCard label="RMSE (Hata)" value={metrics.rmse} icon={Activity} color="text-red-400" />
-            <MetricCard label="Bilişsel Yük" value={metrics.cognitiveLoad} icon={AlertCircle} color={Number(metrics.cognitiveLoad) > 10 ? "text-red-500" : "text-emerald-400"} />
-            <MetricCard label="Korelasyon" value={metrics.correlation} icon={ShieldCheck} color="text-emerald-400" />
+            <MetricCard label="Tahmini Sıralama" value={metrics.rank !== "--" ? `#${formatNumber(metrics.rank)}` : "--"} icon={BarChart3} color="text-blue-400" /> 
+            <MetricCard label="RMSE (Hedef Sapması)" value={metrics.rmse} icon={Activity} color="text-red-400" />
+            <MetricCard label="Precision@k" value={metrics.precision} icon={ShieldCheck} color="text-emerald-400" />
+            <MetricCard label="Ebbinghaus Skoru" value={metrics.ebbinghaus} icon={RefreshCw} color="text-blue-400" />
+            <MetricCard label="Bilişsel Yük" value={metrics.cognitiveLoad} icon={AlertCircle} color={Number(metrics.cognitiveLoad) > 40 ? "text-red-500" : "text-emerald-400"} />
           </div>
 
           {/* LOGLAR */}
@@ -213,7 +307,7 @@ const MetricCard = ({ label, value, icon: Icon, color }) => (
       <div className={`p-2 rounded-lg bg-slate-900 ${color}`}><Icon size={16} /></div>
       <p className="text-[10px] text-gray-500 uppercase font-bold tracking-tighter">{label}</p>
     </div>
-    <p className="text-xl font-black text-white">{value}</p>
+    <p className="text-xl font-black text-white truncate" title={value}>{value}</p>
   </div>
 );
 

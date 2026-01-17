@@ -105,7 +105,7 @@ export default function RegisterPage({ navigateTo }) {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ad: uppercaseAd, soyad: uppercaseSoyad, email, sifre }),
+        body: JSON.stringify({ ad: uppercaseAd, soyad: uppercaseSoyad, email, password: sifre }),
       });
 
       const data = await response.json();

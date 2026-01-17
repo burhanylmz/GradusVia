@@ -57,9 +57,7 @@ export const AuthProvider = ({ children }) => {
         
         const storage = rememberMe ? localStorage : sessionStorage;
         
-        // LoginPage'deki Admin kontrol mantığını buraya taşıyoruz
-        const isUserAdmin = email === 'ardauzunchannel@gmail.com'; 
-        const finalPlan = isUserAdmin ? 'Admin' : (subscriptionPlan || 'Free');
+        const finalPlan = subscriptionPlan || 'Free';
 
         storage.setItem('token', token);
         storage.setItem('userName', userName);
