@@ -19,7 +19,7 @@ class GradusViaSimulation:
             print(json.dumps({"success": False, "error": str(e)}))
             sys.exit(1)
 
-    def run_simulation(self, persona_id, roadmap_json=None):
+    def run_simulation(self, persona_id, roadmap_json=None, mode="ai"):
         self.cursor.execute("SELECT * FROM synthetic_personas WHERE id = %s", (persona_id,))
         persona = self.cursor.fetchone()
         
@@ -121,6 +121,10 @@ class GradusViaSimulation:
             efficiency = 1.0
             daily_limit = int(persona.get('daily_study_limit', 6))
             
+            # MANUEL MOD FARKI: Verimsiz çalışma
+            if mode == "manual":
+                efficiency = 0.7 # %30 Verim kaybı (Plansızlık)
+            
             # --- ENTROPİ (HAYAT OLAYLARI) ---
             entropy_roll = random.random()
             
@@ -130,11 +134,11 @@ class GradusViaSimulation:
                 cognitive_alerts += 0 # Çalışmadı, yük yok
             elif entropy_roll < 0.15:
                 # Düşük Motivasyon / Yorgunluk
-                efficiency = 0.6
+                efficiency *= 0.6
                 cognitive_alerts += 2 if study_hours > 2 else 0 # Zorlandığı için yük artar
             elif entropy_roll > 0.95:
                 # Flow State (Yüksek Verim)
-                efficiency = 1.3
+                efficiency *= 1.3
                 cognitive_alerts -= 1 # Akışta olduğu için yük azalır
             
             # Normal Bilişsel Yük Hesabı
@@ -147,7 +151,12 @@ class GradusViaSimulation:
                 cognitive_alerts += load_factor * 0.5 # Normal yorgunluk
             
             # Ebbinghaus Unutma (Çok düşük tutuyoruz, net silinmesin)
-            decay = 0.02 if study_hours == 0 else 0
+            # MANUEL MOD FARKI: Tekrar sistemi yok, unutma daha hızlı
+            base_decay = 0.02
+            if mode == "manual":
+                base_decay = 0.05 # 2.5 kat daha hızlı unutma
+                
+            decay = base_decay if study_hours == 0 else (base_decay / 2)
 
             # Net Artışı (Sayısalcı doygunluğu: Net arttıkça artış zorlaşır)
             saturation = 1.0
@@ -246,11 +255,19 @@ class GradusViaSimulation:
         
         # Simülasyon: Sistem 5 kaynak öneriyor.
         # Sistemin "Kalibrasyon Başarısı" (System Reliability) %90 olsun. Hata payı (noise) içerir.
+        
+        # MANUEL MOD FARKI: Öğrenci kendi seviyesini tam bilemez.
+        # Precision düşer, hata varyansı artar.
+        error_std_dev = 0.8 if mode == "ai" else 1.5 # Manuel modda hata payı neredeyse 2 katına çıkar.
+        
         for _ in range(k):
             # Kaynak Zorluğu (b): Öğrenci yeteneğine yakın olmalı (Zone of Proximal Development)
-            # Sistem hatası: Normal dağılım (Mean=0, Std=0.8) -> Biraz artırıldı (0.5 -> 0.8) ki Precision 0.96 çıkmasın çok yüksek.
-            system_error = random.normalvariate(0, 0.8)
-            resource_difficulty_b = theta + system_error
+            system_error = random.normalvariate(0, error_std_dev)
+            
+            # Manuel modda bir de sistematik sapma (Bias) ekleyelim (Genelde öğrenciler zor kaynaklara yönelir)
+            bias = 0.5 if mode == "manual" else 0
+            
+            resource_difficulty_b = theta + system_error + bias
             
             # Uygunluk Kriteri (Fit): |Theta - b| < 1.0 (Standart Sapma)
             if abs(theta - resource_difficulty_b) < 1.0:

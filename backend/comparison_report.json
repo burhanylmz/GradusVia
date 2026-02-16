@@ -1,0 +1,1011 @@
+{
+    "summary": {
+        "total_students": 100,
+        "avg_rmse_improvement": 6.55,
+        "avg_net_increase": 3.3,
+        "avg_precision_improvement": 88.47,
+        "avg_retention_improvement": 0.05
+    },
+    "details": [
+        {
+            "id": 1,
+            "name": "Sayısal Derece Aday 1",
+            "manual_net": 182.55,
+            "ai_net": 186.3,
+            "net_gain": 3.75,
+            "manual_rmse": 4.01,
+            "ai_rmse": 3.12,
+            "rmse_improvement_pct": 22.19
+        },
+        {
+            "id": 2,
+            "name": "Sayısal Derece Aday 2",
+            "manual_net": 172.83,
+            "ai_net": 175.17,
+            "net_gain": 2.34,
+            "manual_rmse": 6.23,
+            "ai_rmse": 5.69,
+            "rmse_improvement_pct": 8.67
+        },
+        {
+            "id": 3,
+            "name": "Sayısal Derece Aday 3",
+            "manual_net": 180.58,
+            "ai_net": 182.47,
+            "net_gain": 1.89,
+            "manual_rmse": 4.45,
+            "ai_rmse": 4.02,
+            "rmse_improvement_pct": 9.66
+        },
+        {
+            "id": 4,
+            "name": "Sayısal Derece Aday 4",
+            "manual_net": 170.25,
+            "ai_net": 170.93,
+            "net_gain": 0.68,
+            "manual_rmse": 6.81,
+            "ai_rmse": 6.66,
+            "rmse_improvement_pct": 2.2
+        },
+        {
+            "id": 5,
+            "name": "Sayısal Derece Aday 5",
+            "manual_net": 191.01,
+            "ai_net": 192.47,
+            "net_gain": 1.46,
+            "manual_rmse": 2.06,
+            "ai_rmse": 1.73,
+            "rmse_improvement_pct": 16.02
+        },
+        {
+            "id": 6,
+            "name": "Sayısal Derece Aday 6",
+            "manual_net": 162.41,
+            "ai_net": 163.5,
+            "net_gain": 1.09,
+            "manual_rmse": 8.62,
+            "ai_rmse": 8.34,
+            "rmse_improvement_pct": 3.25
+        },
+        {
+            "id": 7,
+            "name": "Sayısal Derece Aday 7",
+            "manual_net": 183.87,
+            "ai_net": 185.39,
+            "net_gain": 1.52,
+            "manual_rmse": 3.7,
+            "ai_rmse": 3.34,
+            "rmse_improvement_pct": 9.73
+        },
+        {
+            "id": 8,
+            "name": "Sayısal Derece Aday 8",
+            "manual_net": 177.9,
+            "ai_net": 179.55,
+            "net_gain": 1.65,
+            "manual_rmse": 5.06,
+            "ai_rmse": 4.69,
+            "rmse_improvement_pct": 7.31
+        },
+        {
+            "id": 9,
+            "name": "Sayısal Derece Aday 9",
+            "manual_net": 171.93,
+            "ai_net": 174.97,
+            "net_gain": 3.04,
+            "manual_rmse": 6.42,
+            "ai_rmse": 5.73,
+            "rmse_improvement_pct": 10.75
+        },
+        {
+            "id": 10,
+            "name": "Sayısal Derece Aday 10",
+            "manual_net": 174.78,
+            "ai_net": 176.95,
+            "net_gain": 2.17,
+            "manual_rmse": 5.78,
+            "ai_rmse": 5.27,
+            "rmse_improvement_pct": 8.82
+        },
+        {
+            "id": 11,
+            "name": "Sayısal Orta 1",
+            "manual_net": 141.83,
+            "ai_net": 143.32,
+            "net_gain": 1.49,
+            "manual_rmse": 13.34,
+            "ai_rmse": 12.99,
+            "rmse_improvement_pct": 2.62
+        },
+        {
+            "id": 12,
+            "name": "Sayısal Orta 2",
+            "manual_net": 152.88,
+            "ai_net": 158.73,
+            "net_gain": 5.85,
+            "manual_rmse": 10.77,
+            "ai_rmse": 9.43,
+            "rmse_improvement_pct": 12.44
+        },
+        {
+            "id": 13,
+            "name": "Sayısal Orta 3",
+            "manual_net": 133.83,
+            "ai_net": 136.28,
+            "net_gain": 2.45,
+            "manual_rmse": 15.14,
+            "ai_rmse": 14.54,
+            "rmse_improvement_pct": 3.96
+        },
+        {
+            "id": 14,
+            "name": "Sayısal Orta 4",
+            "manual_net": 147.03,
+            "ai_net": 150.04,
+            "net_gain": 3.01,
+            "manual_rmse": 12.12,
+            "ai_rmse": 11.42,
+            "rmse_improvement_pct": 5.78
+        },
+        {
+            "id": 15,
+            "name": "Sayısal Orta 5",
+            "manual_net": 154.22,
+            "ai_net": 157.8,
+            "net_gain": 3.58,
+            "manual_rmse": 10.5,
+            "ai_rmse": 9.68,
+            "rmse_improvement_pct": 7.81
+        },
+        {
+            "id": 16,
+            "name": "Sayısal Orta 6",
+            "manual_net": 128.65,
+            "ai_net": 131.54,
+            "net_gain": 2.89,
+            "manual_rmse": 16.34,
+            "ai_rmse": 15.67,
+            "rmse_improvement_pct": 4.1
+        },
+        {
+            "id": 17,
+            "name": "Sayısal Orta 7",
+            "manual_net": 151.21,
+            "ai_net": 152.29,
+            "net_gain": 1.08,
+            "manual_rmse": 11.15,
+            "ai_rmse": 10.92,
+            "rmse_improvement_pct": 2.06
+        },
+        {
+            "id": 18,
+            "name": "Sayısal Orta 8",
+            "manual_net": 140.41,
+            "ai_net": 144.81,
+            "net_gain": 4.4,
+            "manual_rmse": 13.63,
+            "ai_rmse": 12.59,
+            "rmse_improvement_pct": 7.63
+        },
+        {
+            "id": 19,
+            "name": "Sayısal Orta 9",
+            "manual_net": 146.24,
+            "ai_net": 148.94,
+            "net_gain": 2.7,
+            "manual_rmse": 12.3,
+            "ai_rmse": 11.64,
+            "rmse_improvement_pct": 5.37
+        },
+        {
+            "id": 20,
+            "name": "Sayısal Orta 10",
+            "manual_net": 132.62,
+            "ai_net": 136.73,
+            "net_gain": 4.11,
+            "manual_rmse": 15.44,
+            "ai_rmse": 14.47,
+            "rmse_improvement_pct": 6.28
+        },
+        {
+            "id": 21,
+            "name": "Sayısal Temel Eksik 1",
+            "manual_net": 96.48,
+            "ai_net": 100.7,
+            "net_gain": 4.22,
+            "manual_rmse": 20.24,
+            "ai_rmse": 19.22,
+            "rmse_improvement_pct": 5.04
+        },
+        {
+            "id": 22,
+            "name": "Sayısal Temel Eksik 2",
+            "manual_net": 108.05,
+            "ai_net": 113.52,
+            "net_gain": 5.47,
+            "manual_rmse": 19.22,
+            "ai_rmse": 17.85,
+            "rmse_improvement_pct": 7.13
+        },
+        {
+            "id": 23,
+            "name": "Sayısal Temel Eksik 3",
+            "manual_net": 85.09,
+            "ai_net": 87.5,
+            "net_gain": 2.41,
+            "manual_rmse": 20.42,
+            "ai_rmse": 19.85,
+            "rmse_improvement_pct": 2.79
+        },
+        {
+            "id": 24,
+            "name": "Sayısal Temel Eksik 4",
+            "manual_net": 100.76,
+            "ai_net": 106.2,
+            "net_gain": 5.44,
+            "manual_rmse": 20.16,
+            "ai_rmse": 18.93,
+            "rmse_improvement_pct": 6.1
+        },
+        {
+            "id": 25,
+            "name": "Sayısal Temel Eksik 5",
+            "manual_net": 120.05,
+            "ai_net": 122.35,
+            "net_gain": 2.3,
+            "manual_rmse": 18.33,
+            "ai_rmse": 17.49,
+            "rmse_improvement_pct": 4.58
+        },
+        {
+            "id": 26,
+            "name": "Sayısal Temel Eksik 6",
+            "manual_net": 80.12,
+            "ai_net": 83.95,
+            "net_gain": 3.83,
+            "manual_rmse": 20.58,
+            "ai_rmse": 19.51,
+            "rmse_improvement_pct": 5.2
+        },
+        {
+            "id": 27,
+            "name": "Sayısal Temel Eksik 7",
+            "manual_net": 110.42,
+            "ai_net": 116.2,
+            "net_gain": 5.78,
+            "manual_rmse": 19.46,
+            "ai_rmse": 18.11,
+            "rmse_improvement_pct": 6.94
+        },
+        {
+            "id": 28,
+            "name": "Sayısal Temel Eksik 8",
+            "manual_net": 90.57,
+            "ai_net": 94.99,
+            "net_gain": 4.42,
+            "manual_rmse": 20.27,
+            "ai_rmse": 19.24,
+            "rmse_improvement_pct": 5.08
+        },
+        {
+            "id": 29,
+            "name": "Sayısal Temel Eksik 9",
+            "manual_net": 121.2,
+            "ai_net": 123.23,
+            "net_gain": 2.03,
+            "manual_rmse": 17.9,
+            "ai_rmse": 17.45,
+            "rmse_improvement_pct": 2.51
+        },
+        {
+            "id": 30,
+            "name": "Sayısal Temel Eksik 10",
+            "manual_net": 100.8,
+            "ai_net": 108.99,
+            "net_gain": 8.19,
+            "manual_rmse": 19.89,
+            "ai_rmse": 17.94,
+            "rmse_improvement_pct": 9.8
+        },
+        {
+            "id": 31,
+            "name": "Sayısal Motivasyon Yüksek 1",
+            "manual_net": 86.64,
+            "ai_net": 87.15,
+            "net_gain": 0.51,
+            "manual_rmse": 25.23,
+            "ai_rmse": 25.37,
+            "rmse_improvement_pct": -0.55
+        },
+        {
+            "id": 32,
+            "name": "Sayısal Motivasyon Yüksek 2",
+            "manual_net": 94.33,
+            "ai_net": 100.09,
+            "net_gain": 5.76,
+            "manual_rmse": 23.63,
+            "ai_rmse": 22.37,
+            "rmse_improvement_pct": 5.33
+        },
+        {
+            "id": 33,
+            "name": "Sayısal Motivasyon Yüksek 3",
+            "manual_net": 77.19,
+            "ai_net": 82.1,
+            "net_gain": 4.91,
+            "manual_rmse": 25.97,
+            "ai_rmse": 24.92,
+            "rmse_improvement_pct": 4.04
+        },
+        {
+            "id": 34,
+            "name": "Sayısal Motivasyon Yüksek 4",
+            "manual_net": 88.43,
+            "ai_net": 93.16,
+            "net_gain": 4.73,
+            "manual_rmse": 24.95,
+            "ai_rmse": 23.95,
+            "rmse_improvement_pct": 4.01
+        },
+        {
+            "id": 35,
+            "name": "Sayısal Motivasyon Yüksek 5",
+            "manual_net": 99.74,
+            "ai_net": 100.47,
+            "net_gain": 0.73,
+            "manual_rmse": 22.74,
+            "ai_rmse": 22.57,
+            "rmse_improvement_pct": 0.75
+        },
+        {
+            "id": 36,
+            "name": "Sayısal Motivasyon Yüksek 6",
+            "manual_net": 77.8,
+            "ai_net": 81.38,
+            "net_gain": 3.58,
+            "manual_rmse": 26.86,
+            "ai_rmse": 25.99,
+            "rmse_improvement_pct": 3.24
+        },
+        {
+            "id": 37,
+            "name": "Sayısal Motivasyon Yüksek 7",
+            "manual_net": 96.54,
+            "ai_net": 104.9,
+            "net_gain": 8.36,
+            "manual_rmse": 23.56,
+            "ai_rmse": 21.77,
+            "rmse_improvement_pct": 7.6
+        },
+        {
+            "id": 38,
+            "name": "Sayısal Motivasyon Yüksek 8",
+            "manual_net": 83.39,
+            "ai_net": 90.82,
+            "net_gain": 7.43,
+            "manual_rmse": 26.19,
+            "ai_rmse": 24.32,
+            "rmse_improvement_pct": 7.14
+        },
+        {
+            "id": 39,
+            "name": "Sayısal Motivasyon Yüksek 9",
+            "manual_net": 90.69,
+            "ai_net": 104.43,
+            "net_gain": 13.74,
+            "manual_rmse": 24.6,
+            "ai_rmse": 21.7,
+            "rmse_improvement_pct": 11.79
+        },
+        {
+            "id": 40,
+            "name": "Sayısal Motivasyon Yüksek 10",
+            "manual_net": 85.7,
+            "ai_net": 87.3,
+            "net_gain": 1.6,
+            "manual_rmse": 25.35,
+            "ai_rmse": 24.97,
+            "rmse_improvement_pct": 1.5
+        },
+        {
+            "id": 41,
+            "name": "EA Hukuk Hedefleyen 1",
+            "manual_net": 170.92,
+            "ai_net": 172.84,
+            "net_gain": 1.92,
+            "manual_rmse": 6.65,
+            "ai_rmse": 6.2,
+            "rmse_improvement_pct": 6.77
+        },
+        {
+            "id": 42,
+            "name": "EA Hukuk Hedefleyen 2",
+            "manual_net": 160.02,
+            "ai_net": 161.98,
+            "net_gain": 1.96,
+            "manual_rmse": 9.15,
+            "ai_rmse": 8.7,
+            "rmse_improvement_pct": 4.92
+        },
+        {
+            "id": 43,
+            "name": "EA Hukuk Hedefleyen 3",
+            "manual_net": 177.29,
+            "ai_net": 179.43,
+            "net_gain": 2.14,
+            "manual_rmse": 5.21,
+            "ai_rmse": 4.71,
+            "rmse_improvement_pct": 9.6
+        },
+        {
+            "id": 44,
+            "name": "EA Hukuk Hedefleyen 4",
+            "manual_net": 166.01,
+            "ai_net": 167.11,
+            "net_gain": 1.1,
+            "manual_rmse": 7.77,
+            "ai_rmse": 7.52,
+            "rmse_improvement_pct": 3.22
+        },
+        {
+            "id": 45,
+            "name": "EA Hukuk Hedefleyen 5",
+            "manual_net": 181.72,
+            "ai_net": 184.04,
+            "net_gain": 2.32,
+            "manual_rmse": 4.19,
+            "ai_rmse": 3.63,
+            "rmse_improvement_pct": 13.37
+        },
+        {
+            "id": 46,
+            "name": "EA Hukuk Hedefleyen 6",
+            "manual_net": 159.88,
+            "ai_net": 161.32,
+            "net_gain": 1.44,
+            "manual_rmse": 9.17,
+            "ai_rmse": 8.59,
+            "rmse_improvement_pct": 6.32
+        },
+        {
+            "id": 47,
+            "name": "EA Hukuk Hedefleyen 7",
+            "manual_net": 170.68,
+            "ai_net": 173.96,
+            "net_gain": 3.28,
+            "manual_rmse": 6.72,
+            "ai_rmse": 5.96,
+            "rmse_improvement_pct": 11.31
+        },
+        {
+            "id": 48,
+            "name": "EA Hukuk Hedefleyen 8",
+            "manual_net": 165.54,
+            "ai_net": 167.74,
+            "net_gain": 2.2,
+            "manual_rmse": 7.89,
+            "ai_rmse": 7.37,
+            "rmse_improvement_pct": 6.59
+        },
+        {
+            "id": 49,
+            "name": "EA Hukuk Hedefleyen 9",
+            "manual_net": 176.53,
+            "ai_net": 178.62,
+            "net_gain": 2.09,
+            "manual_rmse": 5.37,
+            "ai_rmse": 4.88,
+            "rmse_improvement_pct": 9.12
+        },
+        {
+            "id": 50,
+            "name": "EA Hukuk Hedefleyen 10",
+            "manual_net": 160.22,
+            "ai_net": 161.8,
+            "net_gain": 1.58,
+            "manual_rmse": 9.09,
+            "ai_rmse": 8.75,
+            "rmse_improvement_pct": 3.74
+        },
+        {
+            "id": 51,
+            "name": "EA Orta 1",
+            "manual_net": 136.05,
+            "ai_net": 141.32,
+            "net_gain": 5.27,
+            "manual_rmse": 14.66,
+            "ai_rmse": 13.43,
+            "rmse_improvement_pct": 8.39
+        },
+        {
+            "id": 52,
+            "name": "EA Orta 2",
+            "manual_net": 147.57,
+            "ai_net": 152.29,
+            "net_gain": 4.72,
+            "manual_rmse": 11.98,
+            "ai_rmse": 10.9,
+            "rmse_improvement_pct": 9.02
+        },
+        {
+            "id": 53,
+            "name": "EA Orta 3",
+            "manual_net": 130.95,
+            "ai_net": 133.8,
+            "net_gain": 2.85,
+            "manual_rmse": 15.8,
+            "ai_rmse": 15.11,
+            "rmse_improvement_pct": 4.37
+        },
+        {
+            "id": 54,
+            "name": "EA Orta 4",
+            "manual_net": 141.28,
+            "ai_net": 145.17,
+            "net_gain": 3.89,
+            "manual_rmse": 13.46,
+            "ai_rmse": 12.54,
+            "rmse_improvement_pct": 6.84
+        },
+        {
+            "id": 55,
+            "name": "EA Orta 5",
+            "manual_net": 153.67,
+            "ai_net": 158.64,
+            "net_gain": 4.97,
+            "manual_rmse": 10.6,
+            "ai_rmse": 9.44,
+            "rmse_improvement_pct": 10.94
+        },
+        {
+            "id": 56,
+            "name": "EA Orta 6",
+            "manual_net": 124.54,
+            "ai_net": 126.15,
+            "net_gain": 1.61,
+            "manual_rmse": 16.21,
+            "ai_rmse": 15.81,
+            "rmse_improvement_pct": 2.47
+        },
+        {
+            "id": 57,
+            "name": "EA Orta 7",
+            "manual_net": 144.99,
+            "ai_net": 148.92,
+            "net_gain": 3.93,
+            "manual_rmse": 12.59,
+            "ai_rmse": 11.67,
+            "rmse_improvement_pct": 7.31
+        },
+        {
+            "id": 58,
+            "name": "EA Orta 8",
+            "manual_net": 137.0,
+            "ai_net": 138.53,
+            "net_gain": 1.53,
+            "manual_rmse": 14.43,
+            "ai_rmse": 14.05,
+            "rmse_improvement_pct": 2.63
+        },
+        {
+            "id": 59,
+            "name": "EA Orta 9",
+            "manual_net": 141.62,
+            "ai_net": 145.05,
+            "net_gain": 3.43,
+            "manual_rmse": 13.38,
+            "ai_rmse": 12.55,
+            "rmse_improvement_pct": 6.2
+        },
+        {
+            "id": 60,
+            "name": "EA Orta 10",
+            "manual_net": 130.32,
+            "ai_net": 132.16,
+            "net_gain": 1.84,
+            "manual_rmse": 15.75,
+            "ai_rmse": 15.32,
+            "rmse_improvement_pct": 2.73
+        },
+        {
+            "id": 61,
+            "name": "EA Mat Odaklı 1",
+            "manual_net": 151.36,
+            "ai_net": 154.72,
+            "net_gain": 3.36,
+            "manual_rmse": 11.11,
+            "ai_rmse": 10.34,
+            "rmse_improvement_pct": 6.93
+        },
+        {
+            "id": 62,
+            "name": "EA Mat Odaklı 2",
+            "manual_net": 160.01,
+            "ai_net": 163.33,
+            "net_gain": 3.32,
+            "manual_rmse": 9.15,
+            "ai_rmse": 8.38,
+            "rmse_improvement_pct": 8.42
+        },
+        {
+            "id": 63,
+            "name": "EA Mat Odaklı 3",
+            "manual_net": 141.88,
+            "ai_net": 142.45,
+            "net_gain": 0.57,
+            "manual_rmse": 13.3,
+            "ai_rmse": 13.15,
+            "rmse_improvement_pct": 1.13
+        },
+        {
+            "id": 64,
+            "name": "EA Mat Odaklı 4",
+            "manual_net": 155.46,
+            "ai_net": 157.04,
+            "net_gain": 1.58,
+            "manual_rmse": 10.19,
+            "ai_rmse": 9.81,
+            "rmse_improvement_pct": 3.73
+        },
+        {
+            "id": 65,
+            "name": "EA Mat Odaklı 5",
+            "manual_net": 164.1,
+            "ai_net": 167.11,
+            "net_gain": 3.01,
+            "manual_rmse": 8.23,
+            "ai_rmse": 7.53,
+            "rmse_improvement_pct": 8.51
+        },
+        {
+            "id": 66,
+            "name": "EA Mat Odaklı 6",
+            "manual_net": 134.72,
+            "ai_net": 135.98,
+            "net_gain": 1.26,
+            "manual_rmse": 14.95,
+            "ai_rmse": 14.65,
+            "rmse_improvement_pct": 2.01
+        },
+        {
+            "id": 67,
+            "name": "EA Mat Odaklı 7",
+            "manual_net": 160.01,
+            "ai_net": 161.74,
+            "net_gain": 1.73,
+            "manual_rmse": 9.15,
+            "ai_rmse": 8.74,
+            "rmse_improvement_pct": 4.48
+        },
+        {
+            "id": 68,
+            "name": "EA Mat Odaklı 8",
+            "manual_net": 145.09,
+            "ai_net": 146.4,
+            "net_gain": 1.31,
+            "manual_rmse": 12.55,
+            "ai_rmse": 12.25,
+            "rmse_improvement_pct": 2.39
+        },
+        {
+            "id": 69,
+            "name": "EA Mat Odaklı 9",
+            "manual_net": 154.02,
+            "ai_net": 156.76,
+            "net_gain": 2.74,
+            "manual_rmse": 10.52,
+            "ai_rmse": 9.89,
+            "rmse_improvement_pct": 5.99
+        },
+        {
+            "id": 70,
+            "name": "EA Mat Odaklı 10",
+            "manual_net": 141.18,
+            "ai_net": 143.39,
+            "net_gain": 2.21,
+            "manual_rmse": 13.46,
+            "ai_rmse": 12.96,
+            "rmse_improvement_pct": 3.71
+        },
+        {
+            "id": 71,
+            "name": "Sözel Derece 1",
+            "manual_net": 172.67,
+            "ai_net": 174.01,
+            "net_gain": 1.34,
+            "manual_rmse": 6.26,
+            "ai_rmse": 5.95,
+            "rmse_improvement_pct": 4.95
+        },
+        {
+            "id": 72,
+            "name": "Sözel Derece 2",
+            "manual_net": 160.1,
+            "ai_net": 162.42,
+            "net_gain": 2.32,
+            "manual_rmse": 9.13,
+            "ai_rmse": 8.62,
+            "rmse_improvement_pct": 5.59
+        },
+        {
+            "id": 73,
+            "name": "Sözel Derece 3",
+            "manual_net": 179.11,
+            "ai_net": 180.82,
+            "net_gain": 1.71,
+            "manual_rmse": 4.76,
+            "ai_rmse": 4.38,
+            "rmse_improvement_pct": 7.98
+        },
+        {
+            "id": 74,
+            "name": "Sözel Derece 4",
+            "manual_net": 165.77,
+            "ai_net": 167.99,
+            "net_gain": 2.22,
+            "manual_rmse": 7.85,
+            "ai_rmse": 7.33,
+            "rmse_improvement_pct": 6.62
+        },
+        {
+            "id": 75,
+            "name": "Sözel Derece 5",
+            "manual_net": 185.61,
+            "ai_net": 187.53,
+            "net_gain": 1.92,
+            "manual_rmse": 3.29,
+            "ai_rmse": 2.86,
+            "rmse_improvement_pct": 13.07
+        },
+        {
+            "id": 76,
+            "name": "Sözel Derece 6",
+            "manual_net": 156.46,
+            "ai_net": 160.29,
+            "net_gain": 3.83,
+            "manual_rmse": 9.94,
+            "ai_rmse": 8.92,
+            "rmse_improvement_pct": 10.26
+        },
+        {
+            "id": 77,
+            "name": "Sözel Derece 7",
+            "manual_net": 172.8,
+            "ai_net": 174.57,
+            "net_gain": 1.77,
+            "manual_rmse": 6.23,
+            "ai_rmse": 5.82,
+            "rmse_improvement_pct": 6.58
+        },
+        {
+            "id": 78,
+            "name": "Sözel Derece 8",
+            "manual_net": 166.11,
+            "ai_net": 168.17,
+            "net_gain": 2.06,
+            "manual_rmse": 7.75,
+            "ai_rmse": 7.31,
+            "rmse_improvement_pct": 5.68
+        },
+        {
+            "id": 79,
+            "name": "Sözel Derece 9",
+            "manual_net": 160.05,
+            "ai_net": 162.16,
+            "net_gain": 2.11,
+            "manual_rmse": 9.14,
+            "ai_rmse": 8.66,
+            "rmse_improvement_pct": 5.25
+        },
+        {
+            "id": 80,
+            "name": "Sözel Derece 10",
+            "manual_net": 178.84,
+            "ai_net": 180.62,
+            "net_gain": 1.78,
+            "manual_rmse": 4.84,
+            "ai_rmse": 4.42,
+            "rmse_improvement_pct": 8.68
+        },
+        {
+            "id": 81,
+            "name": "Dil Odaklı 1",
+            "manual_net": 152.75,
+            "ai_net": 156.77,
+            "net_gain": 4.02,
+            "manual_rmse": 10.83,
+            "ai_rmse": 9.87,
+            "rmse_improvement_pct": 8.86
+        },
+        {
+            "id": 82,
+            "name": "Dil Odaklı 2",
+            "manual_net": 160.06,
+            "ai_net": 161.41,
+            "net_gain": 1.35,
+            "manual_rmse": 9.04,
+            "ai_rmse": 8.55,
+            "rmse_improvement_pct": 5.42
+        },
+        {
+            "id": 83,
+            "name": "Sözel Orta 3",
+            "manual_net": 139.72,
+            "ai_net": 142.99,
+            "net_gain": 3.27,
+            "manual_rmse": 13.8,
+            "ai_rmse": 13.01,
+            "rmse_improvement_pct": 5.72
+        },
+        {
+            "id": 84,
+            "name": "Dil Odaklı 3",
+            "manual_net": 155.07,
+            "ai_net": 158.06,
+            "net_gain": 2.99,
+            "manual_rmse": 10.27,
+            "ai_rmse": 9.56,
+            "rmse_improvement_pct": 6.91
+        },
+        {
+            "id": 85,
+            "name": "Sözel Orta 4",
+            "manual_net": 150.37,
+            "ai_net": 155.49,
+            "net_gain": 5.12,
+            "manual_rmse": 11.35,
+            "ai_rmse": 10.13,
+            "rmse_improvement_pct": 10.75
+        },
+        {
+            "id": 86,
+            "name": "Dil Odaklı 4",
+            "manual_net": 145.49,
+            "ai_net": 151.46,
+            "net_gain": 5.97,
+            "manual_rmse": 12.48,
+            "ai_rmse": 11.1,
+            "rmse_improvement_pct": 11.06
+        },
+        {
+            "id": 87,
+            "name": "Sözel Orta 5",
+            "manual_net": 148.13,
+            "ai_net": 152.18,
+            "net_gain": 4.05,
+            "manual_rmse": 11.88,
+            "ai_rmse": 10.98,
+            "rmse_improvement_pct": 7.58
+        },
+        {
+            "id": 88,
+            "name": "Dil Odaklı 5",
+            "manual_net": 161.34,
+            "ai_net": 164.0,
+            "net_gain": 2.66,
+            "manual_rmse": 8.85,
+            "ai_rmse": 8.23,
+            "rmse_improvement_pct": 7.01
+        },
+        {
+            "id": 89,
+            "name": "Sözel Orta 1",
+            "manual_net": 136.85,
+            "ai_net": 141.29,
+            "net_gain": 4.44,
+            "manual_rmse": 14.47,
+            "ai_rmse": 13.39,
+            "rmse_improvement_pct": 7.46
+        },
+        {
+            "id": 90,
+            "name": "Sözel Orta 2",
+            "manual_net": 149.87,
+            "ai_net": 152.12,
+            "net_gain": 2.25,
+            "manual_rmse": 11.45,
+            "ai_rmse": 10.92,
+            "rmse_improvement_pct": 4.63
+        },
+        {
+            "id": 91,
+            "name": "Dengeli Gelişim 1",
+            "manual_net": 128.73,
+            "ai_net": 132.46,
+            "net_gain": 3.73,
+            "manual_rmse": 16.33,
+            "ai_rmse": 15.46,
+            "rmse_improvement_pct": 5.33
+        },
+        {
+            "id": 92,
+            "name": "Temel Güçlü 1",
+            "manual_net": 108.09,
+            "ai_net": 111.74,
+            "net_gain": 3.65,
+            "manual_rmse": 19.99,
+            "ai_rmse": 19.12,
+            "rmse_improvement_pct": 4.35
+        },
+        {
+            "id": 93,
+            "name": "Hızlı Öğrenen 1",
+            "manual_net": 88.0,
+            "ai_net": 109.38,
+            "net_gain": 21.38,
+            "manual_rmse": 25.66,
+            "ai_rmse": 20.49,
+            "rmse_improvement_pct": 20.15
+        },
+        {
+            "id": 94,
+            "name": "Yavaş İstikrarlı 1",
+            "manual_net": 144.56,
+            "ai_net": 147.6,
+            "net_gain": 3.04,
+            "manual_rmse": 12.7,
+            "ai_rmse": 11.99,
+            "rmse_improvement_pct": 5.59
+        },
+        {
+            "id": 95,
+            "name": "Dengeli Gelişim 2",
+            "manual_net": 134.74,
+            "ai_net": 137.32,
+            "net_gain": 2.58,
+            "manual_rmse": 14.96,
+            "ai_rmse": 14.32,
+            "rmse_improvement_pct": 4.28
+        },
+        {
+            "id": 96,
+            "name": "Temel Güçlü 2",
+            "manual_net": 120.34,
+            "ai_net": 123.94,
+            "net_gain": 3.6,
+            "manual_rmse": 18.15,
+            "ai_rmse": 17.08,
+            "rmse_improvement_pct": 5.9
+        },
+        {
+            "id": 97,
+            "name": "Hızlı Öğrenen 2",
+            "manual_net": 92.68,
+            "ai_net": 90.47,
+            "net_gain": -2.21,
+            "manual_rmse": 23.91,
+            "ai_rmse": 24.38,
+            "rmse_improvement_pct": -1.97
+        },
+        {
+            "id": 98,
+            "name": "Yavaş İstikrarlı 2",
+            "manual_net": 157.23,
+            "ai_net": 159.0,
+            "net_gain": 1.77,
+            "manual_rmse": 9.79,
+            "ai_rmse": 9.34,
+            "rmse_improvement_pct": 4.6
+        },
+        {
+            "id": 99,
+            "name": "Potansiyel Yüksek 1",
+            "manual_net": 90.0,
+            "ai_net": 96.77,
+            "net_gain": 6.77,
+            "manual_rmse": 23.96,
+            "ai_rmse": 22.39,
+            "rmse_improvement_pct": 6.55
+        },
+        {
+            "id": 100,
+            "name": "Hedef Odaklı 1",
+            "manual_net": 128.13,
+            "ai_net": 135.35,
+            "net_gain": 7.22,
+            "manual_rmse": 16.45,
+            "ai_rmse": 14.79,
+            "rmse_improvement_pct": 10.09
+        }
+    ]
+}
